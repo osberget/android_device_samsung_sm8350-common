@@ -1,0 +1,2 @@
+#attributes.te
+attribute hal_livedisplay;
