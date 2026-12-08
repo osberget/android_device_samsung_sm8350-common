@@ -245,9 +245,8 @@ PRODUCT_COPY_FILES += \
 PRODUCT_COPY_FILES += \
     $(COMMON_PATH)/configs/keylayout/sec_touchscreen.kl:$(TARGET_COPY_OUT_VENDOR)/usr/keylayout/sec_touchscreen.kl
 
-# Keymaster
+# Keymaster (stock vendor-audio.img provides keymaster; .samsung service requires Exynos libskeymaster4device)
 PRODUCT_PACKAGES += \
-    android.hardware.keymaster@4.0-service.samsung \
     libkeymaster4_1support.vendor
 
 # LiveDisplay

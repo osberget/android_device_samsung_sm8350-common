@@ -1,0 +1,20 @@
+on init
+    setprop sys.usb.configfs 1
+    setprop sys.usb.controller a600000.dwc3
+
+on property:ro.boot.usbcontroller=*
+    setprop sys.usb.controller ${ro.boot.usbcontroller}
+    write /sys/class/udc/${ro.boot.usbcontroller}/device/../mode peripheral
+
+on fs
+    wait /dev/block/platform/soc/${ro.boot.bootdevice}
+    symlink /dev/block/platform/soc/${ro.boot.bootdevice} /dev/block/bootdevice
+    write /sys/class/usb_notify/usb_control/usb_sl 0
+    write /sys/class/usb_notify/usb_control/usb_data_enabled 1
+
+on boot
+    write /sys/class/usb_notify/usb_control/usb_sl 0
+    write /sys/class/usb_notify/usb_control/usb_data_enabled 1
+    write /sys/devices/platform/soc/a600000.ssusb/mode peripheral
+    write /config/usb_gadget/g1/bcdUSB 0x0200
+    setprop sys.usb.config adb
