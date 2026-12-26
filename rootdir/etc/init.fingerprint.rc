@@ -29,6 +29,7 @@ on init
     chown system radio /sys/class/fingerprint/fingerprint/wuhbtest
     chown system radio /sys/class/fingerprint/fingerprint/rb
 
+on post-fs-data
     mkdir /data/vendor/misc 0770 system system
     mkdir /data/vendor/misc/qti_fp 0770 system system
     mkdir /data/vendor/misc/qti_fp/bg_estimation 0770 system system
@@ -36,6 +37,10 @@ on init
     mkdir /data/vendor/misc/qti_fp/template 0770 system system
 
     mkdir /data/vendor/biometrics 0770 system system
+    mkdir /data/vendor/biometrics/fp 0770 system system
+    mkdir /data/vendor/biometrics/ta 0770 system system
+    mkdir /data/vendor/biometrics/meta 0770 system system
+    mkdir /data/vendor/biometrics/bk 0770 system system
     mkdir /data/vendor/fpSnrTest 0770 system system
     mkdir /efs/biometrics 0770 system system
     mkdir /efs/biometrics/meta 0770 system system
