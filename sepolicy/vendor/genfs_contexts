@@ -95,6 +95,8 @@ genfscon sysfs /kernel/mm/vmscan/mem_boost_mode                                 
 genfscon sysfs /devices/virtual/sec/sec-ap-thermistor/                                                      u:object_r:sysfs_thermal:s0
 genfscon sysfs /devices/virtual/sec/sec-pa-thermistor/                                                      u:object_r:sysfs_thermal:s0
 genfscon sysfs /devices/virtual/sec/sec-wf-thermistor/                                                      u:object_r:sysfs_thermal:s0
+genfscon sysfs /devices/virtual/sec/sec-cf-thermistor/                                                      u:object_r:sysfs_thermal:s0
+genfscon sysfs /devices/platform/soc/99c000.i2c/i2c-59/59-0066/max77705-charger/power_supply/max77705-charger/ u:object_r:sysfs_battery:s0
 genfscon sysfs /devices/platform/soc/17a10040.qcom,wcn6750/                                                 u:object_r:sysfs_wifi_writable:s0
 
 genfscon sysfs /power/                                                                                      u:object_r:sysfs_power_writable:s0

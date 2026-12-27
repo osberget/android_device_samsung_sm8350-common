@@ -17,3 +17,7 @@ allow factory_ssc property_socket:sock_file write;
 unix_socket_connect(factory_ssc, property, init)
 
 set_prop(factory_ssc, vendor_sensors_prop)
+
+# DSP & ION access for sensor factory daemon
+allow factory_ssc ion_device:chr_file rw_file_perms;
+allow factory_ssc vendor_xdsp_device:chr_file { read write open ioctl };

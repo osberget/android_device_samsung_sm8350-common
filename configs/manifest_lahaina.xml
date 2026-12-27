@@ -23,6 +23,7 @@
         </interface>
         <fqname>@7.0::IEffectsFactory/default</fqname>
     </hal>
+    <!-- Disabled: no face unlock HAL present; avoids 1s IVirtualHal/virtual polling loop in system_server
     <hal format="hidl">
         <name>android.hardware.biometrics.face</name>
         <transport>hwbinder</transport>
@@ -33,6 +34,7 @@
         </interface>
         <fqname>@1.0::IBiometricsFace/default</fqname>
     </hal>
+    -->
     <hal format="hidl">
         <name>android.hardware.bluetooth</name>
         <transport>hwbinder</transport>
