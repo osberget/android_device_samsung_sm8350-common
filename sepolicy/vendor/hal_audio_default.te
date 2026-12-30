@@ -13,5 +13,11 @@ get_prop(hal_audio_default, vendor_radio_prop)
 allow hal_audio_default sysfs_audio_writable:file rw_file_perms;
 allow hal_audio_default sysfs_audio_writable:dir search;
 
+# /dev/ion
+allow hal_audio_default ion_device:chr_file { read open getattr ioctl };
+
+# gsm.sim.state (for dual-SIM VoiceMMode1/VoiceMMode2 selection)
+get_prop(hal_audio_default, radio_prop)
+
 # ro.multisim*
-dontaudit hal_audio_default { default_prop radio_prop }:file { getattr map open read };
+dontaudit hal_audio_default default_prop:file { getattr map open read };
