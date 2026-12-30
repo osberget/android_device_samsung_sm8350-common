@@ -21,6 +21,7 @@
 
 #include <cutils/properties.h>
 #include <string.h>
+#include <unistd.h>
 
 #if MAJOR_VERSION >= 4
 #include <cmath>
@@ -223,9 +224,11 @@ Return<Result> PrimaryDevice::setMode(AudioMode mode) {
     property_get("vendor.calls.slot_id0", simSlot1, "");
     property_get("vendor.calls.slot_id1", simSlot2, "");
 
-    // Wait until one sim slot reports a call
+    // Wait briefly (up to 250ms) until one SIM slot reports a CS call.
+    // Do NOT spin forever: VoLTE calls (me.phh.ims) do not set vendor.calls.slot_id*.
     if (mode == AudioMode::IN_CALL) {
-        while (strcmp(simSlot1, "0") == 0 && strcmp(simSlot2, "0") == 0) {
+        for (int retries = 0; retries < 25 && strcmp(simSlot1, "0") == 0 && strcmp(simSlot2, "0") == 0; retries++) {
+            usleep(10000);
             property_get("vendor.calls.slot_id0", simSlot1, "");
             property_get("vendor.calls.slot_id1", simSlot2, "");
         }

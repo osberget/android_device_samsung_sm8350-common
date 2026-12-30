@@ -97,6 +97,13 @@ genfscon sysfs /devices/virtual/sec/sec-pa-thermistor/                          
 genfscon sysfs /devices/virtual/sec/sec-wf-thermistor/                                                      u:object_r:sysfs_thermal:s0
 genfscon sysfs /devices/virtual/sec/sec-cf-thermistor/                                                      u:object_r:sysfs_thermal:s0
 genfscon sysfs /devices/platform/soc/99c000.i2c/i2c-59/59-0066/max77705-charger/power_supply/max77705-charger/ u:object_r:sysfs_battery:s0
+genfscon sysfs /devices/platform/soc/99c000.i2c/i2c-59/59-0066/max77705-charger/power_supply/max77705-otg/ u:object_r:sysfs_battery:s0
+genfscon sysfs /devices/platform/soc/99c000.i2c/i2c-59/59-0066/max77705-charger/wakeup u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/virtual/audio/amp/curr_temperature_0 u:object_r:sysfs_thermal:s0
+genfscon sysfs /devices/virtual/audio/amp/curr_temperature_1 u:object_r:sysfs_thermal:s0
+genfscon sysfs /devices/platform/samsung_mobile_device/samsung_mobile_device:sec-dual-battery/power_supply/sec-dual-battery u:object_r:sysfs_battery:s0
+genfscon sysfs /devices/platform/soc/984000.i2c/i2c-56/56-0038/power_supply/s2asl01-limiter-main u:object_r:sysfs_battery:s0
+genfscon sysfs /devices/platform/soc/990000.spi/spi_master/spi1/spi1.0/wakeup u:object_r:sysfs_wakeup:s0
 genfscon sysfs /devices/platform/soc/17a10040.qcom,wcn6750/                                                 u:object_r:sysfs_wifi_writable:s0
 
 genfscon sysfs /power/                                                                                      u:object_r:sysfs_power_writable:s0

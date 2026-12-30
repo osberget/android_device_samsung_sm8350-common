@@ -1,3 +1,4 @@
 # hal_gatekeeper_default.te
 
 allow hal_gatekeeper_default gatekeeper_vendor_data_file:dir { read open };
+allow hal_gatekeeper_default socket_device:sock_file write;

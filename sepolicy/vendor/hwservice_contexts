@@ -14,3 +14,6 @@ vendor.samsung.hardware.radio.channel::ISehChannel                              
 
 # Thermal
 vendor.samsung.hardware.thermal::ISehThermal                                                u:object_r:hal_thermal_samsung_hwservice:s0
+
+# Camera
+vendor.samsung.hardware.camera.provider::ISehCameraProvider                                 u:object_r:hal_camera_hwservice:s0
